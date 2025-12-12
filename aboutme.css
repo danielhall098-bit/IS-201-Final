@@ -1,0 +1,99 @@
+/* GENERAL 80s / STRANGER THINGS VIBES */
+body {
+  margin: 0;
+  font-family: 'Courier New', monospace;
+  background: #0a0a0f;
+  color: #ffffff;
+  text-shadow: 0 0 6px rgba(255, 0, 0, 0.6);
+  overflow-x: hidden;
+}
+
+/* NEON GLOW EFFECT */
+.glow {
+  color: #ff0033;
+  text-shadow: 0 0 5px #ff0033, 0 0 10px #ff0033, 0 0 15px #e6002c;
+  font-family: 'Times New Roman', serif;
+  letter-spacing: 3px;
+}
+
+/* HEADER */
+header {
+  padding: 60px 20px;
+  text-align: center;
+  border-bottom: 2px solid #ff0033;
+}
+
+header h1 {
+  font-size: 4rem;
+  margin: 0;
+}
+
+header p {
+  font-size: 1.2rem;
+  color: #ff99aa;
+}
+
+/* SECTION WRAPPER */
+.section {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+  background: rgba(20, 20, 25, 0.6);
+  border: 1px solid #ff0033;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(255, 0, 50, 0.4);
+}
+
+.section h2 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+}
+
+/* LIGHTING STRIPES */
+.stripes {
+  position: fixed;
+  bottom: 0;
+  right: 0;
+  width: 400px;
+  height: 400px;
+  background: linear-gradient(135deg, #ff0033 0%, #ff0033 15%, #0011aa 15%, #0011aa 30%, #ffaa00 30%, #ffaa00 45%, transparent 45%);
+  opacity: 0.2;
+  z-index: -1;
+  transform: rotate(-10deg);
+}
+
+/* LISTS */
+ul {
+  list-style: square;
+  padding-left: 20px;
+}
+
+.highlight {
+  color: #ffaaee;
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 40px 20px;
+  border-top: 2px solid #ff0033;
+  margin-top: 80px;
+  color: #ff99aa;
+}
+.home{
+  font-family: Futura;
+    text-decoration: none;            /* remove underline */
+  color: rgb(53, 133, 204);                   /* medium grey */
+  transition: all 0.1s ease;        /* smooth hover effect */
+  position: relative;               /* needed for glow */
+  
+  font-weight: 400;
+  margin-top: 30px;
+  margin-left: 30px;
+}
+
+/* Hover effect: crimson glow */
+.home:hover {
+  text-shadow: 0 0 8px rgb(67, 202, 255), 0 0 16px rgb(67, 202, 255); /* crimson glow */
+  color: rgb(53, 133, 204);                   /* optional: text becomes crimson on hover */
+}

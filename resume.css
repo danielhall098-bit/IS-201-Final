@@ -1,0 +1,185 @@
+/* ----------- BASIC PAGE RESET ----------- */
+
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #cbc1ac; /* warm tan background */
+}
+
+/* ----------- TOP RIGHT NAV BAR ----------- */
+
+.top-nav {
+  font-family: futura;
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: flex;
+  gap: 20px;
+  padding: 14px 26px;
+  background: rgba(255, 255, 255, 0.45);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom-left-radius: 16px;
+  z-index: 100;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+}
+
+.top-nav a {
+  text-decoration: none;
+  color: rgb(53, 133, 204);
+  font-weight: 600;
+  font-size: 0.9rem;
+  transition: 0.2s ease;
+}
+
+.top-nav a:hover {
+  opacity: 0.6;
+}
+
+/* ----------- MAIN CONTAINER ----------- */
+
+.container {
+  padding: 120px 20px 60px; /* spacing from nav bar */
+  display: flex;
+  justify-content: center;
+}
+
+/* ----------- GLASS BOX ----------- */
+
+.content-box {
+  background: rgba(255, 255, 255, 0.35);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+
+  padding: 50px;
+  border-radius: 30px;
+  width: 100%;
+  max-width: 1100px;
+
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+/* ----------- TYPOGRAPHY & LAYOUT ----------- */
+
+.hero-name {
+  font-size: 3rem;
+  margin: 0 0 5px;
+}
+
+.hero-sub {
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 1.2rem;
+  font-weight: 600;
+  margin: 20px 0;
+  padding: 3px 2px;
+  margin-left: 50px;
+}
+
+.main-content {
+  display: flex;
+  gap: 40px;
+}
+
+.column {
+  flex: 1;
+}
+
+.section {
+  margin-bottom: 40px;
+}
+
+.section-title {
+  font-size: 1.3rem;
+  margin-bottom: 12px;
+  letter-spacing: 1px;
+  color: #2a2a2a;
+  border-bottom: 2px solid rgba(0,0,0,0.15);
+  padding-bottom: 4px;
+}
+
+.section-body {
+  line-height: 1.5;
+  font-size: 1rem;
+}
+
+/* Make it responsive */
+@media (max-width: 800px) {
+  .main-content {
+    flex-direction: column;
+  }
+}
+.name_birth {
+  font-size: 4.8rem;
+  font-weight: 400;
+  color: rgb(53, 133, 204);
+
+  /* ---------- SPACING ADJUSTMENTS ---------- */
+  margin-top: 5px;       /* less space above */
+  margin-bottom: 5px;    /* less space below */
+  margin-left: 45px;     /* keeps it left-aligned like before */
+  padding: 3px;           /* optional internal padding */
+
+  /* ---------- FONT & STYLE ---------- */
+  font-family: futura;
+  letter-spacing: 0.5px;   
+
+  display: block;
+}
+.name_birth:hover {
+  text-shadow: 0 0 5px rgba(0, 160, 177, 0.636), 0 0 10px rgba(20, 180, 220, 0.665);
+}
+
+
+
+/* ------------------ Thin Glass Bar ------------------ */
+.page_ref {
+  background: rgba(255, 255, 255, 0.35);    
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-radius: 12px;                       
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+
+  height: 40px;                              
+  width: 75%;                                /* 75% of page width */
+  margin: 20px auto;                         /* vertical spacing + center horizontally */
+}
+
+/* ------------------ Main Glass Box ------------------ */
+.content-box {
+  background: rgba(181, 244, 255, 0.35);   
+  backdrop-filter: blur(12px);             
+  -webkit-backdrop-filter: blur(12px);     
+  border-radius: 24px;                      
+  border: 1px solid rgba(255, 255, 255, 0.4); 
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12); 
+
+  padding: 40px;                            
+  width: 75%;                               /* 75% of page width */
+  margin: 20px auto;                        /* vertical spacing + center horizontally */
+}
+.navigationBar {
+  font-family: futura;
+  letter-spacing: 0.7px; 
+  font-weight: 800;
+
+  display: flex;                    /* flex container */
+  justify-content: space-between;   /* even spacing between items */
+  align-items: center;              /* vertically center links */
+  padding: 0 20px;                  /* padding inside the container */
+}
+
+/* Style the links */
+.navigationBar a {
+  text-decoration: none;            /* remove underline */
+  color: rgb(53, 133, 204);                   /* medium grey */
+  transition: all 0.1s ease;        /* smooth hover effect */
+  position: relative;               /* needed for glow */
+}
+
+/* Hover effect: crimson glow */
+.navigationBar a:hover {
+  text-shadow: 0 0 8px rgb(67, 202, 255), 0 0 16px rgb(67, 202, 255); /* crimson glow */
+  color: rgb(53, 133, 204);                   /* optional: text becomes crimson on hover */
+}

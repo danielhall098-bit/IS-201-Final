@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Daniel Express</title>
+  <link rel="stylesheet" href="TheDanGame.css" />
+</head>
+<body>
+<!-- Top-right clickable text HTML -->
+<div class="top-links">
+  <a href="resume.html" class="nav-link">HOME</a>
+</div>
+
+  <div class="game-container">
+    <h1 class="title">DAN EXPRESS</h1>
+    <canvas id="gameCanvas" width="800" height="300"></canvas>
+
+    <div>
+      <p>Help Dan the Man avoid the homework assignments that ruin his vibe and kill all happiness!</p>
+    </div>
+
+    <div class="instructions">Tap SPACE to jump over the lame homework.</div>
+
+    <button id="startBtn">Start Game</button>
+    <div class="score">Score: <span id="scoreVal">0</span></div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById("gameCanvas");
+    const ctx = canvas.getContext("2d");
+
+    const startBtn = document.getElementById("startBtn");
+    const scoreVal = document.getElementById("scoreVal");
+
+    let gameSpeed = 4;
+    let gravity = 0.5;
+    let score = 0;
+    let active = false;
+
+    // -------------------------------
+    // RUNNER (Cartoon Dude)
+    // -------------------------------
+    class Runner {
+      constructor() {
+        this.x = 50;
+        this.y = 200;
+        this.width = 40;
+        this.height = 40;
+        this.dy = 0;
+        this.jumpPower = -10;
+        this.grounded = false;
+      }
+
+      draw() {
+        const x = this.x;
+        const y = this.y;
+
+        // HEAD
+        ctx.fillStyle = "#f7d7b5"; 
+        ctx.fillRect(x, y, this.width, this.height);
+
+        // HAIR (brown)
+        ctx.fillStyle = "#6b4423";
+        ctx.fillRect(x, y - 5, this.width, 15);
+
+        // SUNGLASSES
+        ctx.fillStyle = "black";
+        ctx.fillRect(x + 5, y + 12, 12, 8);
+        ctx.fillRect(x + 23, y + 12, 12, 8);
+        ctx.fillRect(x + 17, y + 14, 6, 3); // bridge
+
+        // SMILE (arc)
+        ctx.strokeStyle = "#aa4a44";
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.arc(x + 20, y + 28, 8, 0, Math.PI); 
+        ctx.stroke();
+      }
+
+      update() {
+        this.y += this.dy;
+        this.dy += gravity;
+
+        if (this.y + this.height >= canvas.height - 20) {
+          this.y = canvas.height - 20 - this.height;
+          this.dy = 0;
+          this.grounded = true;
+        }
+
+        this.draw();
+      }
+
+      jump() {
+        if (this.grounded) {
+          this.dy = this.jumpPower;
+          this.grounded = false;
+        }
+      }
+    }
+
+    // -------------------------------
+    // OBSTACLE (Homework Sheet)
+    // -------------------------------
+    class Homework {
+      constructor() {
+        this.width = 35;
+        this.height = 45;
+        this.x = canvas.width;
+        this.y = canvas.height - 20 - this.height;
+      }
+
+      draw() {
+        // Paper base
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(this.x, this.y, this.width, this.height);
+
+        // Outline
+        ctx.strokeStyle = "#000";
+        ctx.strokeRect(this.x, this.y, this.width, this.height);
+
+        // Red title line (like "Homework")
+        ctx.strokeStyle = "#e03a3a";
+        ctx.beginPath();
+        ctx.moveTo(this.x + 5, this.y + 10);
+        ctx.lineTo(this.x + this.width - 5, this.y + 10);
+        ctx.stroke();
+
+        // Blue lines (like notebook paper)
+        ctx.strokeStyle = "#4a73ff";
+        for (let i = 18; i < this.height; i += 8) {
+          ctx.beginPath();
+          ctx.moveTo(this.x + 5, this.y + i);
+          ctx.lineTo(this.x + this.width - 5, this.y + i);
+          ctx.stroke();
+        }
+      }
+
+      update() {
+        this.x -= gameSpeed;
+        this.draw();
+      }
+    }
+
+    const runner = new Runner();
+    const obstacles = [];
+    let spawnTimer = 0;
+
+    function startGame() {
+      active = true;
+      score = 0;
+      obstacles.length = 0;
+      spawnTimer = 0;
+      animate();
+    }
+
+    function animate() {
+      if (!active) return;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      runner.update();
+
+      if (spawnTimer <= 0) {
+        obstacles.push(new Homework());
+        spawnTimer = Math.random() * 100 + 60;
+      }
+      spawnTimer--;
+
+      obstacles.forEach((obs, index) => {
+        obs.update();
+
+        if (obs.x + obs.width < 0) {
+          obstacles.splice(index, 1);
+          score++;
+          scoreVal.textContent = score;
+        }
+
+        // Collision detection
+        if (
+          runner.x < obs.x + obs.width &&
+          runner.x + runner.width > obs.x &&
+          runner.y < obs.y + obs.height &&
+          runner.y + runner.height > obs.y
+        ) {
+          active = false;
+        }
+      });
+
+      requestAnimationFrame(animate);
+    }
+
+    document.addEventListener("keydown", (e) => {
+      if (e.code === "Space") runner.jump();
+    });
+
+    startBtn.addEventListener("click", startGame);
+  </script>
+</body>
+</html>

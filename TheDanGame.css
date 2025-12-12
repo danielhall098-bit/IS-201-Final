@@ -1,0 +1,75 @@
+body {
+  background: #82eaff;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+  font-family: 'Futura', monospace;
+}
+
+.game-container {
+  text-align: center;
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.15);
+}
+
+.title {
+  font-size: 32px;
+  font-weight: bold;
+  color: #2e3b7f;
+  margin-bottom: 10px;
+}
+
+.instructions {
+  color: #555;
+  margin: 10px 0 20px;
+  font-size: 14px;
+}
+
+#startBtn {
+  background: #2e3b7f;
+  color: white;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-bottom: 15px;
+}
+
+.score {
+  font-size: 20px;
+  margin-top: 10px;
+  color: #333;
+}
+
+canvas {
+  border: 2px solid #333;
+  border-radius: 10px;
+  background: url(45908.jpg);
+  background-size: cover;
+  background-position: center;
+}
+/* Top-right clickable text CSS */
+.top-links {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+}
+
+.nav-link {
+  font-family: 'Futura', sans-serif;
+  font-size: 18px;
+  color: #2e3b7f;
+  text-decoration: none;
+  font-weight: bold;
+  transition: 0.2s;
+}
+
+.nav-link:hover {
+  color: #000000;
+  text-decoration: underline;
+  cursor: pointer;
+}
